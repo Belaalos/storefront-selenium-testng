@@ -11,7 +11,7 @@ public class InventoryPage {
 
     private final WebDriver driver;
     private final By title = By.cssSelector(".title");
-    private final By firstAddButton = By.cssSelector(".inventory_item button");
+    private final By firstAddButton = By.cssSelector("button[data-test^='add-to-cart']");
     private final By cartBadge = By.cssSelector(".shopping_cart_badge");
 
     public InventoryPage(WebDriver driver) {
@@ -23,7 +23,8 @@ public class InventoryPage {
     }
 
     public InventoryPage addFirstItemToCart() {
-        driver.findElement(firstAddButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(firstAddButton)).click();
         return this;
     }
 
