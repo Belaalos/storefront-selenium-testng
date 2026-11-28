@@ -1,6 +1,6 @@
-# Selenium + TestNG in Java
+# Storefront Selenium TestNG
 
-![Java CI](https://github.com/Belaalos/selenium-testng-java/actions/workflows/maven.yml/badge.svg)
+![Java CI](https://github.com/Belaalos/storefront-selenium-testng/actions/workflows/maven.yml/badge.svg)
 
 UI test automation for [saucedemo.com](https://www.saucedemo.com) written in Java with Selenium 4 and TestNG, built with Maven and run headless in GitHub Actions.
 
