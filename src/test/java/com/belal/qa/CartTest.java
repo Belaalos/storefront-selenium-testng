@@ -12,6 +12,6 @@ public class CartTest extends BaseTest {
         var inventory = new LoginPage(driver).open().loginAs("standard_user", "secret_sauce");
         assertEquals(inventory.cartCount(), 0);
         inventory.addFirstItemToCart();
-        assertEquals(inventory.cartCount(), 1);
+        assertEquals(inventory.cartCountAfterUpdate(), 1);
     }
 }
