@@ -2,6 +2,10 @@ package com.belal.qa.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class InventoryPage {
 
@@ -26,5 +30,11 @@ public class InventoryPage {
     public int cartCount() {
         var badges = driver.findElements(cartBadge);
         return badges.isEmpty() ? 0 : Integer.parseInt(badges.get(0).getText());
+    }
+
+    public int cartCountAfterUpdate() {
+        var badge = new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(cartBadge));
+        return Integer.parseInt(badge.getText());
     }
 }
